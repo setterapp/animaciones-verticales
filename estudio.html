@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Vista previa</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+// estudio.html?p=<pieza o ruta de un .js>&props=<json>&n=<otra pieza del archivo>&base=<carpeta de las fotos y videos>
+// Con &render=1 la maneja render.py: window.READY o window.ROTO, y seek(t)
+{ const q = new URLSearchParams(location.search), b = document.createElement('base'); if (q.get('base')) { b.href = q.get('base'); window.AQUI = location.href.split('?')[0].replace(/[^/]*$/, '') } else window.AQUI = location.href.split('?')[0].replace(/[^/]*$/, ''); document.write(`<link rel="stylesheet" href="${AQUI}comun/motor.css"><script src="${AQUI}comun/estudio.js"><\/script>`); if (b.href) document.head.append(b) }
+</script>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:transparent}
+canvas{display:block;transform-origin:0 0}
+body.vista{background:#1b1c1f;color:#ededed;font:15px/1.4 system-ui,sans-serif;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.vista #caja{display:grid;place-items:center;padding:16px;min-height:0;container-type:size}
+.vista canvas{max-width:100%;max-height:100%;border-radius:8px}
+.vista.sobre canvas{background:#12152a var(--fondo) center/cover}
+#ctl{display:none}.vista #ctl{display:flex;gap:12px;align-items:center;padding:12px 16px;border-top:1px solid #34363b}
+button{min-height:44px;min-width:104px;border:1px solid #4a4d54;border-radius:8px;background:none;color:inherit;font:inherit;cursor:pointer}
+input{flex:1;min-width:0;height:44px}#reloj{min-width:104px;text-align:right;font-variant-numeric:tabular-nums}
+#error{display:none;padding:24px;white-space:pre-wrap;font-size:16px}
+</style></head>
+<body><div id="caja"><canvas id="c"></canvas><p id="error" role="alert"></p></div>
+<div id="ctl"><button id="play" type="button">Pausar</button><input id="barra" type="range" min="0" max="1000" value="0" aria-label="Tiempo"><span id="reloj"></span></div>
+<script>
+{
+  const q = new URLSearchParams(location.search), E = ESTUDIO, cv = document.getElementById('c'), $ = i => document.getElementById(i), avisos = window.AVISOS = []
+  addEventListener('unhandledrejection', e => { window.ROTO ||= e.reason?.message || String(e.reason) })
+  E.abre(q.get('p') || '', JSON.parse(q.get('props') || '{}'), q.get('n') || undefined).then(async () => {
+    document.title = E.n
+    if (E.RENDER) {
+      let g = null; const k = devicePixelRatio, mb = +q.get('mb') || E.props.muestras || 8; cv.width = E.W * k; cv.height = E.H * k; cv.style.width = E.W + 'px'; g = E.I.crea(cv, E.n, E.props)
+      window.seek = t => E.seek(g, t, mb); await seek(0); window.READY = true; return
+    }
+    document.body.classList.add('vista'); if (E.sobre) document.body.classList.add('sobre'); document.body.style.setProperty('--fondo', `url(${AQUI}comun/fondo.svg)`)
+    const k = Math.min(1, 1200 / Math.max(E.W, E.H)) * Math.min(1.5, devicePixelRatio || 1); cv.width = E.W * k; cv.height = E.H * k; const g = E.I.crea(cv, E.n, E.props); let t = 0, antes = 0
+    const sonidos = [].concat(E.audio || []).map(s => typeof s === 'string' ? { src: s } : s).map(s => { const a = new Audio(s.src); a.volume = Math.min(1, s.volumen ?? 1); return { a, en: s.en || 0, desde: s.desde || 0, hasta: s.hasta ?? 1e9 } })
+    const pinta = E.repinta = () => { try { g.pinta(t, E.corre ? 2 : 6); if (E.fallas().length) throw Error(E.fallas()[0]) } catch (e) { E.donde(e); E.corre = false; $('error').style.display = 'block'; $('error').textContent = e.message; console.error(e) } $('barra').value = t / E.D * 1000; $('reloj').textContent = `${t.toFixed(1)} / ${E.D.toFixed(1)} s` }
+    const suena = () => sonidos.forEach(({ a, en, desde, hasta }) => { const u = t - en + desde, va = E.corre && u >= desde && u < hasta && u < (a.duration || 1e9); if (va) { if (Math.abs(a.currentTime - u) > 0.15) a.currentTime = u; if (a.paused) a.play().catch(() => { }) } else a.pause() })
+    const corre = si => { E.corre = si; $('play').textContent = si ? 'Pausar' : 'Reproducir'; suena(); pinta() }
+    $('play').onclick = () => corre(!E.corre); $('barra').oninput = e => { t = Math.min(0.999, e.target.value / 1000) * E.D; corre(false) }
+    addEventListener('keydown', e => { if (e.target.closest('button,input')) return; if (e.key === ' ') { e.preventDefault(); corre(!E.corre) } if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { t = Math.max(0, Math.min(E.D - 0.01, t + (e.key === 'ArrowRight' ? 1 : -1) / 30)); corre(false) } })
+    const paso = ahora => { requestAnimationFrame(paso); const dt = Math.min(0.1, (ahora - antes) / 1000); antes = ahora; if (!E.corre) return; t = (t + dt) % E.D; suena(); pinta() }
+    window.READY = true; corre(!matchMedia('(prefers-reduced-motion: reduce)').matches); requestAnimationFrame(paso); setTimeout(pinta, 400); setTimeout(pinta, 1500)
+  }).catch(e => { window.ROTO = e.message || String(e); console.error(e); document.body.classList.add('vista'); $('error').style.display = 'block'; $('error').textContent = 'No se pudo abrir: ' + window.ROTO })
+}
+</script></body></html>

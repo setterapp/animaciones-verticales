@@ -1,3 +1,7 @@
+mias/
 videos/
 .DS_Store
 __pycache__/
+.env
+keyterms.txt
+edit/

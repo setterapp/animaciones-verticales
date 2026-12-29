@@ -4,7 +4,9 @@
 
 **Puedes**, gratis y sin pedir permiso:
 
-- Descargar este repositorio y modificar las animaciones para tu propio uso.
+- Descargar este repositorio y modificar, combinar o desarmar las animaciones para hacer tus videos.
+- Crear animaciones nuevas con su motor y sus dibujos.
+- Usar el método y las herramientas de `edicion/` para editar tus videos y los de tus clientes.
 - Usar los videos que saques con ellas en cualquier contenido, también comercial, publicitario o hecho para un cliente.
 
 **No puedes**, sin permiso por escrito:
@@ -14,6 +16,7 @@
 
 **Lo que no es de setterapp.ai:**
 
+- `transcribe.py`, `transcribe_batch.py`, `pack_transcripts.py` y `timeline_view.py`, en `edicion/herramientas/`, parten de [video-use](https://github.com/browser-use/video-use), de Browser Use, con licencia MIT, y se mantienen con esa licencia. El texto está en `edicion/herramientas/LICENSE`.
 - Las tipografías de `comun/fonts/` tienen su propia licencia, la SIL Open Font License 1.1. Los textos están en `comun/licencias/`.
 - Instagram, WhatsApp, Google Calendar y sus logos son marcas de sus dueños. Aparecen solo para representar esas aplicaciones; este proyecto no está afiliado a ellas ni cuenta con su respaldo. Quien publica un video es responsable de cómo usa esas marcas.
 

@@ -6,7 +6,7 @@
 // Textos: '*palabra' = Instrument Serif cursiva en el acento; '|' = salto de línea.
 // Este archivo es común a las tres colecciones. Lo propio de cada una va en su kit.js.
 window.V9 = (() => {
-  const W = 1080, H = 1920, TAU = Math.PI * 2, { sin, cos, min, max, floor, abs, sqrt, PI, atan2, hypot, exp } = Math
+  const [W, H] = window.V9_TAM || [1080, 1920], TAU = Math.PI * 2, { sin, cos, min, max, floor, abs, sqrt, PI, atan2, hypot, exp } = Math
 
   // ── Paletas: bg fondo · tx tinta · mu apagado · ln línea · sf superficie · ac acento · b segundo color · on texto sobre ac
   const PAL = {
@@ -46,7 +46,7 @@ window.V9 = (() => {
     return mix(mix(mix(h(0, 0, 0), h(1, 0, 0), u), mix(h(0, 1, 0), h(1, 1, 0), u), v), mix(mix(h(0, 0, 1), h(1, 0, 1), u), mix(h(0, 1, 1), h(1, 1, 1), u), v), w) }
 
   // ── Color
-  const _hx = new Map(), hex = h => { let v = _hx.get(h); if (!v) { const n = parseInt(h.slice(1), 16); v = [n >> 16 & 255, n >> 8 & 255, n & 255]; _hx.set(h, v) } return v }
+  const TINTES = window.V9_TINTES, _hx = new Map(), hex = h => { let v = _hx.get(h); if (!v) { window.V9_ANOTA?.(h); const n = parseInt((TINTES?.[h.toLowerCase()] || h).slice(1), 16); v = [n >> 16 & 255, n >> 8 & 255, n & 255]; _hx.set(h, v) } return v }
   const _cm = new Map(), col = (a, b, k) => { k = Math.round(cl(k) * 64); if (k <= 0) return a; if (k >= 64) return b; const id = a + b + k; let v = _cm.get(id); if (!v) { const A = hex(a), B = hex(b); v = '#' + A.map((q, i) => Math.round(mix(q, B[i], k / 64)).toString(16).padStart(2, '0')).join(''); _cm.set(id, v) } return v }
   const _al = new Map(), alfa = (h, a) => { a = Math.round(cl(a) * 100) / 100; const id = h + a; let v = _al.get(id); if (!v) { v = `rgba(${hex(h).join(',')},${a})`; _al.set(id, v) } return v }
 
@@ -94,14 +94,14 @@ window.V9 = (() => {
   const VS = '#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'
   const FH = `#version 300 es
 precision highp float;out vec4 o;uniform vec2 uR;uniform float uT,uD,a0,a1,a2,a3,a4,a5;uniform vec3 bg,tx,mu,ln,sf,ac,b,on;uniform sampler2D T0,T1;uniform vec4 uP[24];
-#define L (vec2(gl_FragCoord.x,uR.y-gl_FragCoord.y)/uR*vec2(1080.,1920.))
+#define L (vec2(gl_FragCoord.x,uR.y-gl_FragCoord.y)/uR*vec2(${W}.,${H}.))
 #define TAU 6.2831853
 float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 vec2 h2(vec2 p){float n=h1(p);return vec2(n,h1(p+n+7.1));}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*vn(p);p=mat2(1.6,1.2,-1.2,1.6)*p+3.1;a*=.5;}return s;}
-vec4 tex(sampler2D t,vec2 p){return texture(t,p/vec2(1080.,1920.));}
-vec4 texB(sampler2D t,vec2 p,float l){return textureLod(t,p/vec2(1080.,1920.),l);}
+vec4 tex(sampler2D t,vec2 p){return texture(t,p/vec2(${W}.,${H}.));}
+vec4 texB(sampler2D t,vec2 p,float l){return textureLod(t,p/vec2(${W}.,${H}.),l);}
 float aa(float d){float w=fwidth(d);return smoothstep(-w,w,d);}
 `
   // ── Sólidos 3D (g.solido): objeto descrito por `float map(vec3 p)` (distancia con signo, cabe en una esfera de radio 1,25),
@@ -136,7 +136,7 @@ o=vec4(clamp(c,0.,1.)*a,a);}
 
   // ── Lienzo: lo que recibe cada pieza
   class Lienzo {
-    constructor(cv, def, props) { this.cv = cv; this.c = cv.getContext('2d'); this.def = def; this.p = props; this.P = { ...(PAL[props.pal] || PAL.hueso), ...(props.acento ? { ac: props.acento } : {}) }; this.cache = new Map(); this.k = 1; this.t = 0; this.gen = generacion }
+    constructor(cv, def, props) { this.cv = cv; this.c = cv.getContext('2d'); this.def = def; this.p = props; this.P = { ...escoge(props.pal, def.def.pal), ...(props.acento ? { ac: props.acento } : {}) }; this.cache = new Map(); this.k = 1; this.t = 0; this.gen = generacion }
     memo(id, fn) { let v = this.cache.get(id); if (v === undefined) { v = fn(); this.cache.set(id, v) } return v }
     fijo(id, fn) { const m = this.def.memoria || (this.def.memoria = new Map()); let v = m.get(id); if (v === undefined) { v = fn(); m.set(id, v) } return v }
     suelta() { if (gl) for (const v of this.cache.values()) if (v && v.tex && v.gen === generacion) gl.deleteTexture(v.tex); this.cache.clear() }
@@ -214,6 +214,9 @@ o=vec4(clamp(c,0.,1.)*a,a);}
 
   // ── Registro
   const TODAS = {}, FAM = {}, FOTOS = new Map(), DEFECTO = { pal: 'hueso', hold: 4, deriva: 0.03 }
+  // colores: el nombre de una paleta, o los tuyos: { bg, tx, ac, … }, con de: 'nombre' para partir de otra. Lo que no digas sale de bg y tx
+  const escoge = (p, base) => { if (!p || typeof p === 'string') return PAL[p] || PAL.hueso; const q = {}; for (const [k, v] of Object.entries(p)) { if (typeof v === 'string' && v[0] === '#') { const h = v.length === 4 ? '#' + [...v.slice(1)].map(x => x + x).join('') : v; if (!/^#[0-9a-f]{6}$/i.test(h)) throw Error('color que no entiendo: ' + v); q[k] = h } else if (['bg', 'tx', 'mu', 'ln', 'sf', 'ac', 'b', 'on'].includes(k)) throw Error(k + ': los colores van como #rrggbb'); else if (k !== 'de') q[k] = v }
+    const P = { ...(PAL[p.de] || PAL[base] || PAL[DEFECTO.pal] || PAL.hueso), ...q }; if (q.bg || q.tx) Object.assign(P, { mu: col(P.tx, P.bg, 0.42), ln: col(P.tx, P.bg, 0.75), sf: col(P.bg, P.tx, 0.07) }, q); if (q.ac && !q.on) { const [r, g, b] = hex(q.ac); P.on = r * 0.3 + g * 0.59 + b * 0.11 > 150 ? '#111111' : '#ffffff' } return P }
   const paleta = (n, q) => { PAL[n] = { ...PAL.hueso, ...q } }, familia = (id, titulo, que) => { FAM[id] = [titulo, que] }
   // carga las fotos que use una pieza antes de pintarla (rutas de cualquier texto que termine en .jpg, .png o .webp)
   const fotos = p => Promise.all(Object.values(p).flat().filter(s => typeof s === 'string' && /\.(jpe?g|png|webp)$/i.test(s) && !FOTOS.has(s)).map(s => { const im = new Image(); FOTOS.set(s, im); im.src = s; return im.decode().catch(() => console.error('imagen que no carga: ' + s)) }))
@@ -224,8 +227,10 @@ o=vec4(clamp(c,0.,1.)*a,a);}
   const lista = () => Promise.all(FUENTES.map(f => document.fonts.load(f))).then(() => _md.clear())
   // fuente propia de una carpeta: V9.fuente('k', '"Nombre",sans-serif', { ls: -0.03, w: 700, prueba: '700 40px "Nombre"' }); su @font-face va al final de motor.css
   const fuenteNueva = (k, familia, { ls = -0.03, w = 600, prueba } = {}) => { FU[k] = familia; LS[k] = ls; FP[k] = o => `${o.it ? 'italic ' : ''}${Math.round(o.w || w)}`; FUENTES.push(prueba || `${w} 40px ${familia.split(',')[0]}`) }
+  // cambia una letra del motor ('*' = todas) por otra familia ya cargada
+  const cambiaLetra = (k, familia) => { for (const q of k === '*' ? Object.keys(FU) : [k]) { if (!FU[q]) { fuenteNueva(q, '"' + familia + '",sans-serif'); continue } FU[q] = '"' + familia + '",' + FU[q]; FUENTES.push('600 40px "' + familia + '"') } }
   // conecta las piezas al kit (pieza.html, render.py): PIEZAS[n] con la misma forma que las demás
   const alKit = PZ => Object.keys(TODAS).forEach(n => { const T = TODAS[n]; if (PZ[n]) return console.error('nombre repetido: ' + n); const muestras = /[?&]render=1/.test(location.search) ? 8 : 1; let g = null
     PZ[n] = { def: { ...T.def }, dur: p => p.hold, opaca: !T.def.sobre, vertical: true, sinSalida: true, html: () => '<canvas class="lb"></canvas>', cues: () => [], draw(t, r, p) { const cv = r.querySelector('canvas'); if (!g || g.cv0 !== cv) { const k = window.devicePixelRatio || 1; cv.width = W * k; cv.height = H * k; g = crea(cv, n, p); g.cv0 = cv } g.pinta(t, p.muestras || muestras) } } })
-  return { W, H, TAU, PAL, E, cl, mix, pr, res, rnd, azar, ruido, col, alfa, hex, punto, parcial, bez, curva, reparte, rectR, largo, cam3, mide, limpia, hoja, pieza, crea, TODAS, FAM, DEFECTO, paleta, familia, fotos, textos, lista, alKit, Lienzo, fuente: fuenteNueva }
+  return { W, H, TAU, PAL, E, cl, mix, pr, res, rnd, azar, ruido, col, alfa, hex, punto, parcial, bez, curva, reparte, rectR, largo, cam3, mide, limpia, hoja, pieza, crea, TODAS, FAM, DEFECTO, paleta, familia, fotos, textos, lista, alKit, Lienzo, cambiaLetra, fuente: fuenteNueva }
 })()
