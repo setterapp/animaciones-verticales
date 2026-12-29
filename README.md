@@ -8,7 +8,7 @@
 | Textos | 506 | Ganchos, subtítulos, preguntas, listas y cierres, solo con letras |
 | Redes | 506 | Escenas dentro del móvil: DMs, historias, comentarios, notas de voz, llamadas |
 
-596 de ellas son transparentes, para ponerlas encima de tu video.
+595 de ellas son transparentes, para ponerlas encima de tu video.
 
 ## Empezar
 
@@ -29,7 +29,7 @@ uv run render.py x-reco-cano
 uv run render.py x-reco-cano --props '{"tit": "Del reel a la *venta"}'
 ```
 
-El video queda en `videos/`. Las transparentes salen en `.mov` (ProRes 4444, para DaVinci Resolve, Premiere o Final Cut); las demás, en `.mp4`. Todas las opciones: `uv run render.py --help`.
+El video queda en `videos/`. Las transparentes salen en `.mov` (ProRes 4444, para DaVinci Resolve, Premiere o Final Cut) y pesan unos 25 MB por segundo; las demás, en `.mp4`. Todas las opciones: `uv run render.py --help`.
 
 En los textos, `*palabra` la destaca y `|` es un salto de línea.
 
