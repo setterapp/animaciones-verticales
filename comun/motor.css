@@ -1,0 +1,23 @@
+/* Todas con licencia SIL Open Font License: textos en licencias/ */
+@font-face { font-family: "Geist V"; src: url(fonts/geist-variable-latin.woff2) format("woff2"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "Inter V"; src: url(fonts/InterVariable.ttf) format("truetype"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "Mona Sans"; src: url(fonts/mona-sans.woff2) format("woff2"); font-weight: 200 900; font-stretch: 75% 125%; font-display: block; }
+@font-face { font-family: "Anton"; src: url(fonts/Anton-Regular.ttf) format("truetype"); font-weight: 400; font-display: block; }
+@font-face { font-family: "Caveat"; src: url(fonts/caveat-variable-latin.woff2) format("woff2"); font-weight: 400 700; font-display: block; }
+@font-face { font-family: "Instrument Serif"; src: url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: block; }
+@font-face { font-family: "Instrument Serif"; src: url(fonts/instrument-serif-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "Geist Mono"; src: url(fonts/geist-mono-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: block; }
+/* Mona Sans en once anchos: el canvas no acepta el ancho como número, así que cada escalón es una familia con el ancho clavado (mismo archivo). kit.js interpola entre escalones */
+@font-face { font-family: "Mona 75"; src: url(fonts/mona-sans.woff2) format("woff2"); font-weight: 200 900; font-stretch: 75%; font-display: block; }
+@font-face { font-family: "Mona 80"; src: url(fonts/mona-sans.woff2) format("woff2"); font-weight: 200 900; font-stretch: 80%; font-display: block; }
+@font-face { font-family: "Mona 85"; src: url(fonts/mona-sans.woff2) format("woff2"); font-weight: 200 900; font-stretch: 85%; font-display: block; }
+@font-face { font-family: "Mona 90"; src: url(fonts/mona-sans.woff2) format("woff2"); font-weight: 200 900; font-stretch: 90%; font-display: block; }
+@font-face { font-family: "Mona 95"; src: url(fonts/mona-sans.woff2) format("woff2"); font-weight: 200 900; font-stretch: 95%; font-display: block; }
+@font-face { font-family: "Mona 100"; src: url(fonts/mona-sans.woff2) format("woff2"); font-weight: 200 900; font-stretch: 100%; font-display: block; }
+@font-face { font-family: "Mona 105"; src: url(fonts/mona-sans.woff2) format("woff2"); font-weight: 200 900; font-stretch: 105%; font-display: block; }
+@font-face { font-family: "Mona 110"; src: url(fonts/mona-sans.woff2) format("woff2"); font-weight: 200 900; font-stretch: 110%; font-display: block; }
+@font-face { font-family: "Mona 115"; src: url(fonts/mona-sans.woff2) format("woff2"); font-weight: 200 900; font-stretch: 115%; font-display: block; }
+@font-face { font-family: "Mona 120"; src: url(fonts/mona-sans.woff2) format("woff2"); font-weight: 200 900; font-stretch: 120%; font-display: block; }
+@font-face { font-family: "Mona 125"; src: url(fonts/mona-sans.woff2) format("woff2"); font-weight: 200 900; font-stretch: 125%; font-display: block; }
+@font-face { font-family: "Besley"; src: url(fonts/Besley-Variable.woff2) format("woff2"); font-weight: 400 900; font-display: block; }
+.lb { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }

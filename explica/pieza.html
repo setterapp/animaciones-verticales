@@ -1,0 +1,29 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>pieza</title><link rel="stylesheet" href="../comun/motor.css">
+<style>html, body { margin: 0; height: 100%; overflow: hidden; background: transparent } canvas { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; display: block }
+body.vista.sobre { background: #12152a url(../comun/fondo.svg) center/contain no-repeat }</style></head>
+<body><canvas id="c"></canvas>
+<script src="../comun/motor.js"></script><script src="kit.js"></script><script src="lista.js"></script>
+<script>
+// pieza.html?p=<nombre>&props=<json>: una pieza en bucle. Con &render=1 la maneja ../render.py: window.READY, DUR y seek(t)
+const q = new URLSearchParams(location.search), nombre = q.get('p')
+document.write(`<script src="piezas/${V9_LISTA.de[nombre]}"><\/script>`)
+</script>
+<script>
+{
+  const cv = document.getElementById('c'), props = q.get('props') ? JSON.parse(q.get('props')) : {}, render = q.has('render')
+  let g = null
+  const arma = W => { g?.suelta(); cv.width = W; cv.height = Math.round(W * 16 / 9); g = V9.crea(cv, nombre, props) }
+  V9.lista().then(() => V9.fotos({ ...V9.TODAS[nombre].def, ...props })).then(() => {
+    arma(1080 * (render ? devicePixelRatio : 1)); const D = g.p.hold
+    window.DUR = D; window.CUES = []; window.CAMARA = null; window.VERTICAL = true
+    window.seek = t => g.pinta(Math.min(t, D - 0.001), render ? g.p.muestras || 8 : 1)
+    if (render) { seek(0); window.READY = true; return }
+    document.body.classList.add('vista'); if (g.p.sobre) document.body.classList.add('sobre')
+    const ajusta = () => { const k = Math.min(innerWidth / 1080, innerHeight / 1920); cv.style.transform = `translate(${(innerWidth - 1080 * k) / 2}px, ${(innerHeight - 1920 * k) / 2}px) scale(${k})`; const W = Math.max(2, Math.round(1080 * Math.min(1, k * Math.min(2, devicePixelRatio || 1)))); if (cv.width !== W) arma(W) }
+    ajusta(); addEventListener('resize', ajusta); window.READY = true
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return seek(D * 0.65)
+    const chica = innerWidth < 260, t0 = performance.now(); let par = 0
+    const paso = () => { requestAnimationFrame(paso); if (chica && (par ^= 1)) return; seek(((performance.now() - t0) / 1000) % D) }; paso()
+  })
+}
+</script></body></html>

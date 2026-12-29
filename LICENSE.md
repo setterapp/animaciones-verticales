@@ -1,0 +1,20 @@
+# Licencia de uso
+
+© 2026 setterapp.ai. Todos los derechos reservados, salvo lo que se permite aquí.
+
+**Puedes**, gratis y sin pedir permiso:
+
+- Descargar este repositorio y modificar las animaciones para tu propio uso.
+- Usar los videos que saques con ellas en cualquier contenido, también comercial, publicitario o hecho para un cliente.
+
+**No puedes**, sin permiso por escrito:
+
+- Vender, revender, sublicenciar o redistribuir las animaciones, su código o este repositorio, enteros o en parte, modificados o no.
+- Ofrecerlas como plantillas, paquete, curso o herramienta, ni dentro de otro producto que entregue las animaciones a terceros.
+
+**Lo que no es de setterapp.ai:**
+
+- Las tipografías de `comun/fonts/` tienen su propia licencia, la SIL Open Font License 1.1. Los textos están en `comun/licencias/`.
+- Instagram, WhatsApp, Google Calendar y sus logos son marcas de sus dueños. Aparecen solo para representar esas aplicaciones; este proyecto no está afiliado a ellas ni cuenta con su respaldo. Quien publica un video es responsable de cómo usa esas marcas.
+
+El material se entrega tal como está, sin garantías. setterapp.ai no responde por los daños que pueda causar su uso.

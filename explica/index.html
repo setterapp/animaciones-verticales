@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Animaciones verticales para explicar una idea</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../comun/motor.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0a0a);--ink:light-dark(#171717,#ededed);--mu:light-dark(#666,#a1a1a1);--ln:light-dark(#e6e6e6,#2b2b2b);--sf:light-dark(#fafafa,#141414);--ac:light-dark(#e5301f,#ff5a4a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Geist V",Geist,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;min-width:44px;padding:0 14px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+button:hover{border-color:var(--mu)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[hidden]{display:none!important}
+
+header,main,footer{padding-inline:max(16px,3vw);max-width:1760px;margin-inline:auto}
+header{padding-top:clamp(20px,3vw,40px);display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(32px,4.4vw,52px);line-height:1.05;letter-spacing:-.045em;font-weight:600;margin:0}
+header p{margin:8px 0 0;color:var(--mu);max-width:58ch}
+#busca{height:44px;width:min(100%,300px);padding:0 14px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);font-size:16px}
+.buscar{display:flex;gap:8px;flex:1 1 300px;justify-content:flex-end}
+
+#barra{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--ln);margin-top:16px}
+#barra>div{max-width:1760px;margin-inline:auto;padding:8px max(16px,3vw);display:flex;gap:24px;overflow-x:auto;scrollbar-width:none;align-items:center}
+#barra nav,#pals{display:flex;gap:4px;flex:none}
+#barra nav{margin-left:-9px}#barra #pals{gap:0}#barra .pal:not(.pro){width:30px;min-width:30px}#barra .pal:not(.pro) i{width:20px;height:20px}#barra .pro{margin-right:8px}
+#barra a{flex:none;min-height:44px;display:inline-flex;align-items:center;padding:0 9px;border-radius:8px;color:var(--mu);text-decoration:none}
+#barra a:hover,#barra a.aca{color:var(--ink);background:var(--sf)}
+#pals{margin-left:auto}
+.pal{width:44px;padding:0;border-color:transparent;background:none}
+.pal i{width:26px;height:26px;border-radius:50%;border:1px solid var(--ln);background:linear-gradient(90deg,var(--x) 50%,var(--y) 50%)}
+.pal[aria-pressed=true]{background:none;border-color:var(--ink)}
+.pal.pro{width:auto;padding:0 12px;border-color:var(--ln)}
+.pal.pro[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+
+section{padding-block:32px 8px;content-visibility:auto;contain-intrinsic-size:auto 1500px}
+h2{font-size:24px;line-height:1.15;letter-spacing:-.03em;font-weight:600;margin:0 0 2px}
+section>p{margin:0 0 16px;color:var(--mu)}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:24px 16px}
+article button.sobre,#grande.sobre{background:#12152a url(../comun/fondo.svg) center/cover}
+article{display:flex;flex-direction:column}
+article button{display:block;width:100%;min-height:0;flex:none;padding:0;border-radius:8px;overflow:hidden;aspect-ratio:9/16;background:var(--sf);position:relative;border-color:var(--ln)}
+article canvas,article i{position:absolute;inset:0;width:100%;height:100%;display:block}
+article i{background:var(--m) calc(var(--x)*25%) calc(var(--y)*33.3333%)/500% 400%}article button.viva i{visibility:hidden}
+article h3{margin:8px 0 0;font-size:15px;font-weight:600;line-height:1.3}
+article p{margin:0;color:var(--mu);font-size:13px;line-height:1.4;height:2.8em;overflow:hidden}
+#nada{padding:48px 0;color:var(--mu)}
+footer{padding-block:40px 56px;color:var(--mu);font-size:14px}
+footer p{margin:0;max-width:70ch}
+@media(max-width:600px){.g{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}.buscar{flex-wrap:wrap;justify-content:flex-start}}
+
+dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--bg);color:var(--ink)}
+dialog[open]{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:auto minmax(0,1fr) auto}
+.cab{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:8px 16px;border-bottom:1px solid var(--ln)}
+.cab div{flex:1}.cab strong{display:block;font-weight:600;line-height:1.25}.cab span{display:block;color:var(--mu);font-size:14px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.esc{display:grid;place-items:center;padding:16px;background:var(--sf);container-type:size}
+#grande{width:min(100cqw,56.25cqh);aspect-ratio:9/16;border-radius:8px;display:block}
+.lado{grid-row:2/4;grid-column:2;border-left:1px solid var(--ln);padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:20px}
+.lado h4{margin:0 0 8px;font-size:15px;font-weight:600}
+.lado label{display:block;margin-bottom:8px}
+.lado input{width:100%;height:44px;padding:0 12px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);font-size:16px}
+.lado small{display:block;color:var(--mu);font-size:13px;line-height:1.45}
+#palsv{display:grid;grid-template-columns:repeat(auto-fill,44px);gap:2px}
+#palsv .pro{grid-column:1/-1;justify-self:start;margin-bottom:4px}
+.fila{display:flex;flex-wrap:wrap;gap:8px}
+#orden{margin:0 0 8px;padding:12px;border:1px solid var(--ln);border-radius:8px;background:var(--sf);font:13px/1.5 "Geist Mono",ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:150px;overflow-y:auto}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 16px;border-top:1px solid var(--ln)}
+#tiempo{flex:1 1 160px;height:44px;accent-color:var(--ac);margin:0}
+#reloj{font:14px "Geist Mono",ui-monospace,monospace;min-width:92px;text-align:right;color:var(--mu)}
+@media(max-width:860px){dialog[open]{display:block;overflow-y:auto}.cab{position:sticky;top:0;background:var(--bg);z-index:2}
+.esc{container-type:normal;padding:0}#grande{width:100%;border-radius:0}.lado{border:0;border-top:1px solid var(--ln);overflow:visible}#tiempo{flex-basis:100%;order:-1}.cab span{white-space:normal}}
+</style></head>
+<body>
+<header>
+  <div><h1 id="titulo"></h1><p>Toca una para verla en grande, cambiarle el texto y el color, y copiar la orden que saca el video. Las que tienen una silueta detrás son capas transparentes para poner sobre tu video.</p></div>
+  <div class="buscar"><input id="busca" type="search" placeholder="Buscar pieza o texto" aria-label="Buscar pieza o texto" autocomplete="off"><button id="solosobre" type="button" aria-pressed="false">Transparentes</button><button id="solofav" type="button" aria-pressed="false">Favoritas</button></div>
+</header>
+<div id="barra"><div><nav id="fams" aria-label="Familias"></nav><div id="pals" role="group" aria-label="Color de todas las piezas"></div></div></div>
+<main id="lista"></main>
+<p id="nada" hidden style="text-align:center">No hay piezas con eso.</p>
+<footer><p>Los textos y los números que cuentan son de ejemplo. Tus favoritas y los textos que cambies quedan guardados en este navegador.</p></footer>
+
+<dialog id="visor" aria-label="Pieza en grande">
+  <div class="cab"><div><strong id="vn"></strong><span id="vq"></span></div>
+    <button id="fav" type="button" aria-pressed="false" aria-label="Marcar como favorita"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9L3.500 9.700l5.900-.8z"/></svg></button>
+    <button id="cierra" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="esc"><canvas id="grande" role="img"></canvas></div>
+  <div class="lado">
+    <div><h4>Textos</h4><div id="campos"></div><small>*palabra = cursiva con serif. | = salto de línea.</small></div>
+    <div><h4>Color</h4><div id="palsv" role="group" aria-label="Color de esta pieza"></div></div>
+    <div><h4>Sacar el video</h4><pre id="orden"></pre><div class="fila"><button id="copia" type="button">Copiar orden</button><button id="original" type="button">Volver al original</button></div><small>Pégala en Claude Code, o en la terminal, dentro de la carpeta del repo.</small></div>
+  </div>
+  <div class="ctl">
+    <button id="ant" type="button" aria-label="Pieza anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button id="play" type="button" aria-label="Pausar"><svg viewBox="0 0 24 24"><path id="picto" d="M8 5v14M16 5v14"/></svg></button>
+    <button id="sig" type="button" aria-label="Pieza siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <input id="tiempo" type="range" min="0" max="1000" value="0" aria-label="Tiempo">
+    <span id="reloj"></span>
+    <button id="vel" type="button" aria-label="Velocidad">1×</button>
+    <button id="mov" type="button" aria-pressed="true" title="Desenfoque de movimiento, como en el render">Desenfoque</button>
+  </div>
+</dialog>
+
+<script src="lista.js"></script>
+<script>
+{
+  // La página sale con las miniaturas (mini/<familia>.webp) y los datos de lista.js; el motor y las piezas se bajan después, solo las que hacen falta.
+  const CLAVE = 'explica', TITULO = 'para explicar una idea', COMUN = '../comun/', L = V9_LISTA, T = L.piezas, bajado = {}
+  const baja = src => bajado[src] ||= new Promise((ok, mal) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { delete bajado[src]; s.remove(); mal(Error('no carga ' + src)) }; document.head.append(s) })
+  const fuentes = () => Promise.resolve() // las pide el motor, desde motor.css
+  let motor; const prende = () => motor ||= Promise.all([fuentes(), baja(COMUN + 'motor.js').then(() => baja('kit.js'))]).then(() => V9.lista()).catch(e => { motor = null; throw e })
+  const listas = new Set(), trae = n => { const f = L.de[n]; return prende().then(() => baja('piezas/' + f)).then(() => { listas.add(f) }) }, hay = n => listas.has(L.de[n])
+  const $ = i => document.getElementById(i), N = Object.keys(T), quieto = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), mapa = new Map()
+  const FAM = L.familias, DE = {}; N.forEach(n => (DE[T[n].fam] ||= []).push(n))
+  $('titulo').textContent = `${N.length} animaciones, ${TITULO}`
+  // ── Lo guardado en este navegador
+  const lee = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }, guarda = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch { } }
+  let favs = new Set(lee(CLAVE + '-favoritas', [])), cambios = lee(CLAVE + '-cambios', {}), pal = '', abierta = null
+  const props = n => ({ ...(pal ? { pal, acento: undefined } : {}), ...(cambios[n]?.pal ? { acento: undefined } : {}), ...cambios[n] })
+
+  // ── Página
+  $('fams').innerHTML = Object.entries(FAM).map(([f, [t]]) => `<a href="#${f}">${t}</a>`).join('')
+  $('lista').innerHTML = Object.entries(FAM).map(([f, [t, q]]) => `<section id="${f}"><h2>${t}</h2><p>${q}</p><div class="g">${DE[f].map((n, i) => `<article data-n="${n}"><button type="button" class="${T[n].sobre ? 'sobre' : ''}" aria-label="Abrir ${n}"><i style="--x:${i % 5};--y:${i / 5 | 0}"></i></button><h3>${n}</h3><p>${esc(T[n].que)}</p></article>`).join('')}</div></section>`).join('')
+  const PALS = Object.entries(L.colores)
+  const chips = (caja, act, elige) => { caja.innerHTML = `<button type="button" class="pal pro" data-p="" aria-pressed="${!act}">Propio</button>` + PALS.map(([k, v]) => `<button type="button" class="pal" data-p="${k}" title="${k}" aria-label="${k}" aria-pressed="${act === k}" style="--x:${v[0]};--y:${v[1]}"><i></i></button>`).join(''); caja.onclick = e => { const b = e.target.closest('button'); if (!b) return; caja.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); elige(b.dataset.p) } }
+
+  // ── Tarjetas: miniatura fija, y encima se mueven las que el equipo aguanta: la del cursor y las más cercanas al centro. Mientras se desplaza la página no se pinta nada
+  const dpr = Math.min(1.75, devicePixelRatio || 1), F = [...document.querySelectorAll('article')].map(el => { const n = el.dataset.n, b = el.querySelector('button'), c = { el, n, b, cv: null, g: null, w: 0, ve: false, t: T[n].t ?? T[n].hold * 0.45, ult: 0, ms: 6, propia: !!cambios[n], mal: false }; b.classList.toggle('viva', c.propia); mapa.set(b, c); return c }), POR = Object.fromEntries(F.map(c => [c.n, c]))
+  const suelta = c => { if (c.g) c.g.suelta(); c.cv?.remove(); c.g = c.cv = null; c.b.classList.toggle('viva', c.propia) }
+  // cambió su texto o su color: la miniatura ya no vale hasta volver al original
+  const rehace = c => { c.mal = false; c.propia = !!(pal || cambios[c.n]); suelta(c); orden1 = true }
+  const minis = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; minis.unobserve(e.target); const s = e.target, im = new Image(), u = `mini/${s.id}.webp`; im.onload = () => { s.style.setProperty('--m', `url(${u})`); s.querySelectorAll('button').forEach(b => { b.dataset.listo = 1 }) }; im.src = u }), { rootMargin: '1500px 0px' })
+  const ro = new ResizeObserver(es => es.forEach(e => { mapa.get(e.target).w = e.contentRect.width })), io = new IntersectionObserver(es => { es.forEach(e => { mapa.get(e.target).ve = e.isIntersecting }); orden1 = true })
+  const lejos = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) suelta(mapa.get(e.target)) }), { rootMargin: '1000px 0px' })
+  let media = 16, cuadro = 0, antes = 0, cupo = 10, quietud = 0, orden1 = true, encima = null, turno = []
+  addEventListener('scroll', () => { quietud = performance.now() + 140; orden1 = true }, { passive: true })
+  $('lista').addEventListener('pointerover', e => { const c = e.pointerType === 'mouse' ? mapa.get(e.target.closest('article button')) : null; if (c !== encima) { encima = c || null; orden1 = true } })
+  const pintaT = (c, dt) => {
+    const W = Math.max(2, Math.round(c.w * dpr)), a = performance.now()
+    try {
+      if (!c.g || c.cv.width !== W) { suelta(c); c.cv = document.createElement('canvas'); c.cv.width = W; c.cv.height = Math.round(W * 16 / 9); c.g = V9.crea(c.cv, c.n, props(c.n)) } else c.t = (c.t + dt) % T[c.n].hold
+      c.g.pinta(c.t); if (!c.cv.isConnected) { c.b.append(c.cv); c.b.classList.add('viva') } else c.ms += (performance.now() - a - c.ms) * 0.2
+    } catch (e) { console.error(c.n, e); c.mal = true; suelta(c) }
+  }
+  // quién se mueve: primero la del cursor, después del centro hacia afuera, hasta gastar el cupo de milisegundos
+  const reparte = () => { orden1 = false; const m = innerHeight / 2, V = F.filter(c => c.ve && c.w && !c.el.hidden && !c.mal).map(c => { const r = c.b.getBoundingClientRect(); return [c === encima ? -1 : Math.abs(r.top + r.height / 2 - m) + Math.abs(r.left + r.width / 2 - innerWidth / 2) * 0.2, c] }).sort((a, b) => a[0] - b[0]).map(x => x[1]); let g = 0; turno = []
+    for (const c of V) { if (!hay(c.n)) { if (!c.pedida && (!quieto || c.propia)) { c.pedida = true; trae(c.n).then(() => { orden1 = true }, () => { c.pedida = false }) } continue } const mueve = !quieto && (c === encima || !turno.length || g + c.ms <= cupo); if (mueve) { g += c.ms; turno.push([c, true]) } else if (c.propia && !c.g) turno.push([c, false]) } }
+  const tarjetas = ahora => { if (ahora < quietud) return; if (orden1 || cuadro % 60 === 0) reparte(); const a = performance.now()
+    for (const x of turno.sort((p, q) => p[0].ult - q[0].ult)) { const [c, mueve] = x; if (!mueve && c.g) continue; const dt = (ahora - c.ult) / 1000; if (dt < 0.028) continue; pintaT(c, Math.min(0.1, dt)); c.ult = ahora; if (performance.now() - a > 7) break } }
+
+  // ── Visor
+  const V = { g: null, t: 0, corre: !quieto, vel: 1, mov: true, w: 0, mb: 4, esc: 1, sucia: true }, visor = $('visor')
+  const rv = new ResizeObserver(es => { V.w = es[0].contentRect.width; V.sucia = true }); rv.observe($('grande'))
+  const D = () => T[abierta].hold, armaV = () => { if (V.g) V.g.suelta(); V.g = null; V.sucia = true }
+  const comilla = s => `'${s.replace(/'/g, `'\\''`)}'`
+  const orden = () => { const c = { ...(pal ? { pal } : {}), ...cambios[abierta] }; $('orden').textContent = `uv run render.py ${abierta}` + (Object.keys(c).length ? ` --props ${comilla(JSON.stringify(c))}` : '') }
+  const dirige = h => { try { history.replaceState(null, '', h) } catch { } }
+  const play = si => { V.corre = si; V.sucia = true; $('picto').setAttribute('d', si ? 'M8 5v14M16 5v14' : 'M7 4.500l12 7.500-12 7.500z'); $('play').setAttribute('aria-label', si ? 'Pausar' : 'Reproducir') }
+  const marcaFav = () => { const f = favs.has(abierta); $('fav').setAttribute('aria-pressed', f); $('fav').querySelector('svg').style.fill = f ? 'currentColor' : 'none' }
+  const campos = () => { if (!hay(abierta)) return void ($('campos').textContent = 'Cargando…'); $('campos').innerHTML = V9.textos(abierta).flatMap(([k, v]) => { const a = cambios[abierta]?.[k] ?? v; return (Array.isArray(v) ? a : [a]).map((s, i) => `<label><input id="t-${k}-${i}" data-k="${k}" data-i="${Array.isArray(v) ? i : ''}" value="${esc(s)}" aria-label="Texto ${k}${Array.isArray(v) ? ' ' + (i + 1) : ''}" autocomplete="off"></label>`) }).join('') }
+  const cambia = (k, v) => { cambios[abierta] = { ...cambios[abierta], [k]: v }; if (k === 'pal' && !v) delete cambios[abierta].pal; if (!Object.keys(cambios[abierta]).length) delete cambios[abierta]; guarda(CLAVE + '-cambios', cambios); armaV(); rehace(POR[abierta]); orden() }
+  const abre = (n, t = 0) => {
+    armaV(); abierta = n; V.t = quieto ? T[n].hold * 0.62 : t; $('vn').textContent = n; $('vq').textContent = T[n].que; $('grande').setAttribute('aria-label', T[n].que); $('grande').className = T[n].sobre ? 'sobre' : ''; $('grande').width = $('grande').height = 1; campos(); if (!hay(n)) trae(n).then(() => { if (abierta === n) { campos(); V.sucia = true } }, () => { if (abierta === n) $('campos').textContent = 'No se pudo cargar. Cierra y vuelve a abrirla.' }); marcaFav(); orden()
+    chips($('palsv'), cambios[n]?.pal || '', p => cambia('pal', p)); if (!visor.open) { visor.showModal(); document.documentElement.style.overflow = 'hidden' } dirige('#' + n)
+  }
+  const visibles = () => { const v = F.filter(c => !c.el.hidden).map(c => c.n); return v.length ? v : N }, va = d => { const v = visibles(), i = v.indexOf(abierta); abre(v[(i + d + v.length) % v.length]) }
+  // en pausa no se repinta; en marcha, si el equipo no llega, baja primero el desenfoque y después la resolución
+  const pintaV = dt => {
+    if (!V.w || !hay(abierta) || !V.corre && !V.sucia) return; const cv = $('grande'), W = Math.min(1080, Math.round(V.w * Math.min(2, devicePixelRatio || 1) * V.esc)); if (!V.g || cv.width !== W) { armaV(); cv.width = W; cv.height = Math.round(W * 16 / 9); V.g = V9.crea(cv, abierta, props(abierta)); dt = 0 }
+    if (V.corre) { V.t = (V.t + dt * V.vel) % D(); if (cuadro % 30 === 0) { if (media > 21) V.mb > 1 ? V.mb-- : V.esc = Math.max(0.5, V.esc - 0.15); else if (media < 17.5 && V.mb < 6 && V.esc === 1) V.mb++ } }
+    V.g.pinta(V.t, V.mov ? (V.corre ? V.mb : 6) : 1); V.sucia = false; $('tiempo').value = V.t / D() * 1000; $('reloj').textContent = `${V.t.toFixed(1)} / ${D().toFixed(1)} s`
+  }
+  const cerrado = () => { armaV(); $('grande').width = $('grande').height = 1; abierta = null; document.documentElement.style.overflow = ''; dirige(location.href.split('#')[0]) }
+  visor.addEventListener('close', cerrado); $('cierra').onclick = () => visor.close(); $('ant').onclick = () => va(-1); $('sig').onclick = () => va(1); $('play').onclick = () => play(!V.corre)
+  $('tiempo').oninput = e => { play(false); V.t = Math.min(e.target.value / 1000, 0.999) * D() }
+  $('vel').onclick = e => { V.vel = V.vel === 1 ? 0.5 : V.vel === 0.5 ? 0.25 : 1; e.target.textContent = `${String(V.vel).replace('.', ',')}×` }
+  $('mov').onclick = e => { V.mov = !V.mov; V.sucia = true; e.target.setAttribute('aria-pressed', V.mov) }
+  $('fav').onclick = () => { favs.has(abierta) ? favs.delete(abierta) : favs.add(abierta); guarda(CLAVE + '-favoritas', [...favs]); marcaFav(); filtra() }
+  $('campos').oninput = e => { const { k, i } = e.target.dataset, v = e.target.value; if (i === '') return cambia(k, v); const a = [...(cambios[abierta]?.[k] ?? V9.TODAS[abierta].def[k])]; a[+i] = v; cambia(k, a) }
+  $('original').onclick = () => { delete cambios[abierta]; guarda(CLAVE + '-cambios', cambios); rehace(POR[abierta]); abre(abierta, V.t) }
+  $('copia').onclick = async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText($('orden').textContent); b.textContent = 'Copiada' } catch { getSelection().selectAllChildren($('orden')); b.textContent = 'Seleccionada: cópiala' } setTimeout(() => { b.textContent = 'Copiar orden' }, 1800) }
+  addEventListener('keydown', e => { if (!abierta || e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input')) return; const paso = { ArrowLeft: () => va(-1), ArrowRight: () => va(1), ',': () => { play(false); V.t = Math.max(0, V.t - 1 / 60) }, '.': () => { play(false); V.t = Math.min(D() - 0.01, V.t + 1 / 60) } }[e.key] || (e.key === ' ' && !e.target.closest('button') ? () => play(!V.corre) : null); if (paso) { e.preventDefault(); paso() } })
+
+  // ── Buscar, favoritas, color de todas
+  let solo = false, capas = false
+  const llano = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), BUS = Object.fromEntries(N.map(n => [n, llano([n, FAM[T[n].fam][0], T[n].que, T[n].textos].join(' ').replace(/[*|]/g, ' '))]))
+  const filtra = () => { const q = llano($('busca').value.trim()); let hay = 0; F.forEach(c => { const si = BUS[c.n].includes(q) && (!solo || favs.has(c.n)) && (!capas || T[c.n].sobre); c.el.hidden = !si; hay += si }); $('lista').classList.toggle('plano', !!q || solo); document.querySelectorAll('section').forEach(s => { s.hidden = !s.querySelector('article:not([hidden])') }); $('nada').hidden = hay > 0; orden1 = true; $('nada').textContent = solo && !favs.size ? 'Todavía no marcaste ninguna. Abre una pieza y toca la estrella.' : 'No hay piezas con eso.' }
+  $('busca').oninput = filtra; $('solosobre').onclick = e => { capas = !capas; e.currentTarget.setAttribute('aria-pressed', capas); filtra() }; $('solofav').onclick = e => { solo = !solo; e.currentTarget.setAttribute('aria-pressed', solo); filtra() }
+  chips($('pals'), '', p => { pal = p; F.forEach(rehace) })
+  $('lista').onclick = e => { const b = e.target.closest('article button'); if (b) abre(mapa.get(b).n) }
+  const enl = [...document.querySelectorAll('#fams a')], sec = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) enl.forEach(a => a.classList.toggle('aca', a.hash === '#' + e.target.id)) }), { rootMargin: '-80px 0px -55% 0px' }); document.querySelectorAll('section').forEach(s => sec.observe(s))
+
+  // ── Bucle: mide el ritmo de la página y agranda o achica el cupo de tarjetas en movimiento
+  const bucle = ahora => {
+    requestAnimationFrame(bucle); const real = ahora - antes, dt = Math.min(0.05, real / 1000); antes = ahora; cuadro++
+    if (real < 200) media += (real - media) * 0.06; if (cuadro % 40 === 0 && !abierta && ahora > quietud) { if (media > 20) cupo = Math.max(2, cupo * 0.7); else if (media < 17.6) cupo = Math.min(16, cupo * 1.15); orden1 = true }
+    abierta ? pintaV(dt) : tarjetas(ahora)
+  }
+  const deHash = () => { const h = decodeURIComponent(location.hash.slice(1)); if (T[h] && !FAM[h] && h !== abierta) abre(h) }
+  const arranca = d => { document.querySelectorAll('#lista section').forEach(s => minis.observe(s)); F.forEach(c => { ro.observe(c.b); io.observe(c.b); lejos.observe(c.b) }); play(V.corre); if (d?.q) { $('busca').value = d.q; filtra() } if (d?.pal && L.colores[d.pal]) document.querySelector(`#pals [data-p="${d.pal}"]`).click(); if (d?.n && T[d.n]) abre(d.n, d.t || 0); else deHash(); addEventListener('hashchange', deHash); requestAnimationFrame(bucle) }
+  const hot = window.claude?.hot; hot?.snapshot?.(() => ({ q: $('busca').value, pal, n: abierta, t: V.t })); hot?.ready ? hot.ready(arranca) : arranca(hot?.data ?? {})
+  addEventListener('message', e => { const m = e.data?.tema; if (m === '' || m === 'light' || m === 'dark') m ? document.documentElement.dataset.theme = m : delete document.documentElement.dataset.theme }) // lo manda ../index.html
+  window.__galeria = { F, V, ritmo: () => ({ media, cupo, mueven: turno.filter(x => x[1]).length, mb: V.mb, esc: V.esc }) }
+}
+</script>
+</body></html>
