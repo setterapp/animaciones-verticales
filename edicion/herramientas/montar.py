@@ -39,6 +39,7 @@ def main():
     ap.add_argument("--lufs", type=float, default=-14); ap.add_argument("--fundido", type=float, default=30, help="ms en cada corte"); o = ap.parse_args()
     C = json.loads(Path(o.cortes).read_text("utf-8")); d = datos(o.video); fps = Fraction(o.fps or d["ritmo"]); W, H = map(int, o.formato.lower().split("x")); salida = Path(o.salida)
     if salida.resolve() in (Path(o.video).resolve(), Path(o.audio or o.video).resolve()): sys.exit("La salida no puede ser uno de los originales.")
+    salida.parent.mkdir(parents=True, exist_ok=True)
     for c in C:
         a, b = c["in"] + o.desfase, c["out"] + o.desfase
         if a < 0 or b > d["dur"] + 0.05: sys.exit(f"El pedazo {c['in']}–{c['out']} cae fuera del video ({d['dur']:.2f} s). Revisa el desfase.")

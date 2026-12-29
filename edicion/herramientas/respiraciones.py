@@ -29,6 +29,7 @@ def main():
         i, j = max(0, int(a * SR)), min(len(x), int(b * SR))
         if j - i < 2 * k + 1: continue
         g[i:j] = baja; g[i:i + k] = np.linspace(1, baja, k); g[j - k:j] = np.linspace(baja, 1, k); n += 1
+    Path(o.salida).parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-c:a", "pcm_s24le", o.salida], input=(x * g).astype(np.float32).tobytes(), check=True)
     print(f"{n} huecos bajados {o.baja:g} dB → {o.salida} ({dur:.2f} s, igual que el original)")
 
